@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="panel side">
+            <header class="header">
+                <div>
+                    <p class="muted">Добро пожаловать</p>
+                    <h1>Мои задачи</h1>
+                </div>
+                <div class="today-badge" id="today-date"></div>
+            </header>
+
+            <section class="overview">
+                <h2>Обзор</h2>
+                <div class="cards">
+                    <button class="card card-purple active" data-filter="all">
+                        <span class="card-count" id="count-all">0</span>
+                        <span class="card-label">Все задачи</span>
+                    </button>
+                    <button class="card card-orange" data-filter="today">
+                        <span class="card-count" id="count-today">0</span>
+                        <span class="card-label">На сегодня</span>
+                    </button>
+                    <button class="card card-blue" data-filter="overdue">
+                        <span class="card-count" id="count-overdue">0</span>
+                        <span class="card-label">Просрочено</span>
+                    </button>
+                    <button class="card card-green" data-filter="done">
+                        <span class="card-count" id="count-done">0</span>
+                        <span class="card-label">Выполнено</span>
+                    </button>
+                </div>
+            </section>
+
+            <form class="add-card" id="task-form" autocomplete="off">
+                <input type="text" id="task-input" placeholder="Введите новую задачу..." required>
+                <div class="add-row">
+                    <label class="field">
+                        <span>Дедлайн</span>
+                        <input type="date" id="deadline-date">
+                    </label>
+                    <label class="field">
+                        <span>Время</span>
+                        <input type="time" id="deadline-time">
+                    </label>
+                    <button type="submit" class="add-btn" aria-label="Добавить задачу">+</button>
+                </div>
+            </form>
+        </aside>
+
+        <main class="panel main">
+            <div class="section-head">
+                <h2 id="list-title">Все задачи</h2>
+                <select id="sort-select" aria-label="Сортировка">
+                    <option value="deadline">По дедлайну</option>
+                    <option value="created">По добавлению</option>
+                </select>
+            </div>
+            <ul id="task-list"></ul>
+            <p class="empty" id="empty-message">Здесь пока ничего нет</p>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
